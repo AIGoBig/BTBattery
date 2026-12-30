@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+dist/
+.build/
+
+# macOS system files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Xcode / SwiftPM local state
+.swiftpm/
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Local test scratch
+.tmp/

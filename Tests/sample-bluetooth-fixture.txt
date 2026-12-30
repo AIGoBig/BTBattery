@@ -1,0 +1,34 @@
+Bluetooth:
+
+  Bluetooth Controller:
+    Address: 00:00:00:00:00:01
+    State: On
+    Chipset: Apple_Virtual_BT
+
+  Connected:
+    AirPods Pro:
+      Address: AA:BB:CC:DD:EE:01
+      Minor Type: Headphones
+      Left Battery Level: 85%
+      Right Battery Level: 90%
+      Case Battery Level: 60%
+    Magic Keyboard:
+      Address: AA:BB:CC:DD:EE:02
+      Minor Type: Keyboard
+      Battery Level: 74%
+      Charging: Yes
+    Magic Trackpad:
+      Address: AA:BB:CC:DD:EE:03
+      Minor Type: Trackpad
+      Battery Level: 18%
+    Wireless Gamepad:
+      Address: AA:BB:CC:DD:EE:04
+      Minor Type: Gamepad
+  Not Connected:
+    Travel Mouse:
+      Address: AA:BB:CC:DD:EE:05
+      Minor Type: Mouse
+      Battery Level: 45%
+    Desk Speaker:
+      Address: AA:BB:CC:DD:EE:06
+      Minor Type: Speaker

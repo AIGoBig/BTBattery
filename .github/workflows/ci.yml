@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift toolchain
+        run: swiftc --version
+
+      - name: Build BTBattery.app
+        run: |
+          chmod +x Scripts/build.sh Scripts/test.sh
+          ./Scripts/build.sh ./build/BTBattery.app
+
+      - name: Run full verification suite
+        run: ./Scripts/test.sh ./build/BTBattery.app

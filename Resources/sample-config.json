@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "lowBatteryThreshold": 20,
+  "chargeReminderThreshold": 50,
+  "maxMenuBarItems": 2,
+  "refreshIntervalSeconds": 60,
+  "cacheRetentionDays": 7,
+  "showInternalBattery": true,
+  "aliases": {},
+  "ignoredDevices": [],
+  "foreignKeywords": []
+}

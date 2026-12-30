@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and verify BTBattery.app
+        run: |
+          chmod +x Scripts/build.sh Scripts/test.sh
+          ./Scripts/build.sh ./build/BTBattery.app
+          ./Scripts/test.sh ./build/BTBattery.app
+
+      - name: Package .app.zip and SHA-256 checksum
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ARCHIVE="BTBattery-${TAG}-macos.zip"
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent ./build/BTBattery.app "dist/${ARCHIVE}"
+          (cd dist && shasum -a 256 "${ARCHIVE}" > "${ARCHIVE}.sha256")
+          ls -lh dist/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ARCHIVE="dist/BTBattery-${TAG}-macos.zip"
+          CHECKSUM="${ARCHIVE}.sha256"
+          gh release create "${TAG}" \
+            "${ARCHIVE}" \
+            "${CHECKSUM}" \
+            --title "BTBattery ${TAG}" \
+            --generate-notes
